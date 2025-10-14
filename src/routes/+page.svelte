@@ -322,9 +322,49 @@ Examples:
 			return "Nice try. Not on my watch! 😎";
 		}
 		
-		// empty command
-		if (command === '') {
-			return '';
+		// Secret commands (obfuscated)
+		if (command === 'sudo') {
+			return args[0] === 'su' 
+				? "Access granted. Just kidding! Try clicking the logo 5 times 😉"
+				: "This incident will be reported.";
+		}
+		
+		if (command === 'hack' || command === 'hacker') {
+			return "[████████████████████] 100%\nAccess denied! Try console.log('help()') instead 🔐";
+		}
+		
+		if (command === '42') {
+			return "The Answer to the Ultimate Question of Life, the Universe, and Everything 🌌";
+		}
+		
+		if (command === 'matrix') {
+			return "Wake up, Neo... 🟢 Try 'matrix()' in browser console!";
+		}
+		
+		if (command === 'konami') {
+			return "Try: ↑↑↓↓←→←→BA on your keyboard 🎮";
+		}
+		
+		if (command === 'secret' || command === 'secrets') {
+			return `🗝️  Hidden features detected:
+- Press Shift twice quickly for admin access
+- Click logo 5 times for admin access  
+- Open browser console for more secrets
+- Type 'help()' in console for easter eggs`;
+		}
+		
+		if (command === 'whoami') {
+			return "emmanuel@emlogs:~$ A developer who loves easter eggs 🥚";
+		}
+		
+		if (command === 'date') {
+			return new Date().toString();
+		}
+		
+		if (command === 'uname') {
+			return args[0] === '-a' 
+				? `emlogs ${navigator.userAgent}`
+				: "emlogs";
 		}
 		
 		return `Command not found: ${command}. Type 'help' for available commands.`;
