@@ -16,6 +16,53 @@
 	let tabCompletionOptions: string[] = [];
 	let tabCompletionIndex = 0;
 	
+	// Featured projects
+	const featuredProjects = [
+		{
+			name: 'Kode',
+			description: 'JavaScript runtime written in C++ from scratch',
+			url: 'https://github.com/EmmanuelKeifala/kode',
+			language: 'C++',
+			tags: ['Runtime', 'Systems'],
+			status: 'Active'
+		},
+		{
+			name: 'Geneline-X',
+			description: 'Custom payment gateway for AI messaging platform',
+			url: '#',
+			language: 'Go/TS',
+			tags: ['Fintech', 'Microservices']
+		},
+		{
+			name: 'Lifeblood',
+			description: 'Healthcare platform with FHIR interoperability',
+			url: '#',
+			language: 'TypeScript',
+			tags: ['Healthcare', 'FHIR']
+		},
+		{
+			name: 'Triage',
+			description: 'AI-powered hospital patient triage system',
+			url: 'https://github.com/EmmanuelKeifala/Triage',
+			language: 'TypeScript',
+			tags: ['AI', 'Healthcare']
+		},
+		{
+			name: '3D Chemical Structures',
+			description: 'Interactive molecular visualization tool',
+			url: 'https://github.com/EmmanuelKeifala/chemical-3d-structures',
+			language: 'JavaScript',
+			tags: ['3D', 'Education']
+		},
+		{
+			name: 'EarthWatch',
+			description: 'Civic tech app for waste management tracking',
+			url: 'https://github.com/EmmanuelKeifala/EarthWatch',
+			language: 'React Native',
+			tags: ['Mobile', 'Civic']
+		}
+	];
+	
 	// Blog posts from database
 	$: blogPosts = data.blogPosts.length > 0 ? data.blogPosts : [
 		{
@@ -83,17 +130,37 @@
 		}
 	}
 	
+	const fortuneQuotes = [
+		'"The best way to predict the future is to invent it."\n— Alan Kay',
+		'"Talk is cheap. Show me the code."\n— Linus Torvalds',
+		'"Any fool can write code that a computer can understand. Good programmers write code that humans can understand."\n— Martin Fowler',
+		'"First, solve the problem. Then, write the code."\n— John Johnson',
+		'"Code is like humor. When you have to explain it, it\'s bad."\n— Cory House',
+		'"Make it work, make it right, make it fast."\n— Kent Beck',
+		'"Simplicity is the soul of efficiency."\n— Austin Freeman',
+		'"The most disastrous thing that you can ever learn is your first programming language."\n— Alan Kay',
+		'"Programs must be written for people to read, and only incidentally for machines to execute."\n— Harold Abelson'
+	];
+
 	async function fetchFortune(): Promise<string> {
 		try {
-			const response = await fetch('https://api.quotable.io/random?tags=technology,famous-quotes');
+			const response = await fetch('https://api.quotable.io/random?tags=technology,famous-quotes', {
+				signal: AbortSignal.timeout(5000)
+			});
+			
+			if (!response.ok) {
+				throw new Error('API response not ok');
+			}
+			
 			const data = await response.json();
 			if (data.content && data.author) {
 				return `"${data.content}"\n— ${data.author}`;
 			}
-			// Fallback if API fails
-			return "The best way to predict the future is to invent it.\n— Alan Kay";
-		} catch {
-			return "Error fetching fortune. Try again later!";
+			
+			throw new Error('Invalid data format');
+		} catch (error) {
+			const randomQuote = fortuneQuotes[Math.floor(Math.random() * fortuneQuotes.length)];
+			return randomQuote;
 		}
 	}
 	
@@ -156,50 +223,64 @@
 			const file = args[0].toLowerCase();
 			
 			if (file === 'readme.md' || file === 'readme') {
-				return `# devlogs.xyz
+				return `# Emmanuel Keifala | Full-Stack Engineer
 
-Welcome to devlogs! Your source for developer logs, guides, tutorials, and insights.
+Technical Lead specializing in distributed systems, payment infrastructure, 
+and healthcare interoperability. 3+ years building production-grade applications.
 
-## Navigation
-Use 'cd blog' to browse posts
-Use 'cd about' to learn more
-Use 'cat <file>' to read content
-Use 'open <id>' to navigate to a page
+## Quick Links
+- 'cat about.md' - Professional background & experience
+- 'cd blog' - Technical articles & insights
+- 'open about' - Full portfolio page
 
-Type 'help' for all commands.`;
+## Current Focus
+- Building Kode: JavaScript runtime in C++
+- Technical Lead @ Geneline-X
+- Open source contributions
+
+Type 'help' for all available commands.`;
 			}
 			
 			if (file === 'about.md' || file === 'about') {
-				return `# Emmanuel Keifala
+				return `# Emmanuel Keifala - Full-Stack Engineer
 
-Name: Emmanuel Keifala
 Location: Freetown, Sierra Leone
 Email: emmanuelkeifala@gmail.com
 GitHub: @EmmanuelKeifala
-Member since: September 2019
 
-## About Me
-Passionate developer with expertise in creating scalable web applications.
-Proficient in various languages and frameworks, including React.
-Enthusiastic about problem-solving and staying updated on the latest technologies.
+## Profile
+Self-taught Full-Stack Engineer with 3+ years architecting and delivering 
+production-grade systems. Specializes in distributed system design, payment 
+infrastructure, healthcare interoperability (FHIR/DHIS2), and high-concurrency 
+applications. Proven track record leading technical initiatives across fintech 
+and healthtech domains.
 
-## GitHub Stats
-- Public Repos: 34
-- Followers: 4
-- Following: 4
-- Years on GitHub: 6+
+## Professional Experience
+- Technical Lead @ Geneline-X (Aug 2025 - Present)
+  * Architected concurrent messaging systems and payment gateway (Go/TS)
+  * Led DevOps for distributed microservices architecture
 
-## Skills
-✓ JavaScript/TypeScript  ✓ React/Next.js
-✓ Svelte/SvelteKit       ✓ Node.js
-✓ Python                 ✓ Git/GitHub
-✓ Web Development        ✓ Problem Solving
+- Senior Full-Stack Engineer @ Oltra-Pay (Feb - Jun 2025)
+  * Delivered production fintech mobile app with payment infrastructure
+
+- Lead Backend Engineer @ Lifeblood (May 2024 - May 2025)
+  * Engineered FHIR-compliant healthcare platform with 99.9% uptime
+  * Built DHIS2 integration pipelines
+
+## Technical Stack
+Languages: JavaScript/TypeScript, Go, Python, C++
+Frontend: React/Next.js, Svelte, React Native
+Backend: Node.js, RESTful APIs, Microservices
+Infrastructure: Docker, CI/CD, Cloud Services
+Specializations: Payment Systems, Healthcare Interoperability, System Architecture
 
 ## Featured Projects
-1. COM-LMS - University notes with YouTube videos (TypeScript)
-2. startup-pub-dir - Start Up Public Directory (TypeScript)
+- Kode: JavaScript runtime in C++ (Active Development)
+- Geneline-X Payment Gateway: Production payment infrastructure
+- Triage AI: Intelligent patient triage system
+- 3D Chemical Structures: WebGL molecular visualizer
 
-Use 'open about' to view full profile page.`;
+Use 'open about' to view full portfolio in browser.`;
 			}
 			
 			// Check for blog post by ID
@@ -531,8 +612,8 @@ Examples:
 </script>
 
 <svelte:head>
-	<title>emlogs</title>
-	<meta name="description" content="Emmanuel's developer logs, guides, tutorials, and insights." />
+	<title>Emmanuel Keifala | Full-Stack Engineer</title>
+	<meta name="description" content="Full-Stack Engineer specializing in distributed systems, payment infrastructure, and healthcare interoperability. Technical Lead with 3+ years building production systems. View projects, articles, and technical insights." />
 </svelte:head>
 
 <div class="container max-w-4xl mx-auto px-4 py-8 font-mono">
@@ -579,6 +660,51 @@ Examples:
 					/>
 				</form>
 			</div>
+		</div>
+	</section>
+
+	<!-- Featured Projects Section -->
+	<section class="mb-12">
+		<div class="flex items-center justify-between mb-6">
+			<h2 class="text-2xl font-bold text-githubGreen">Featured Projects</h2>
+			<a href="/about" class="text-githubBlue hover:underline text-sm">View all projects</a>
+		</div>
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+			{#each featuredProjects as project}
+				<a 
+					href={project.url}
+					target="_blank"
+					class="block border border-githubBorder bg-githubCard p-5 hover:bg-[#1c2128] transition-colors group"
+					class:pointer-events-none={project.url === '#'}
+					class:opacity-75={project.url === '#'}
+				>
+					<div class="flex items-start justify-between mb-3">
+						<div class="flex-1">
+							<div class="flex items-center gap-2 mb-2">
+								<h3 class="text-lg font-semibold text-githubBlue group-hover:underline">{project.name}</h3>
+								{#if project.status}
+									<span class="text-xs px-2 py-0.5 bg-githubGreen text-githubBg font-semibold">
+										{project.status}
+									</span>
+								{/if}
+							</div>
+							<p class="text-githubMuted text-sm leading-relaxed">
+								{project.description}
+							</p>
+						</div>
+					</div>
+					<div class="flex items-center justify-between">
+						<div class="flex gap-2">
+							{#each project.tags as tag}
+								<span class="text-xs px-2 py-1 border border-githubBorder text-githubMuted">
+									{tag}
+								</span>
+							{/each}
+						</div>
+						<span class="text-xs text-githubGreen font-mono">{project.language}</span>
+					</div>
+				</a>
+			{/each}
 		</div>
 	</section>
 
