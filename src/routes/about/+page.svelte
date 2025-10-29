@@ -189,9 +189,9 @@
 	<meta name="description" content="Self-taught Full-Stack Engineer with 3+ years architecting production systems. Technical Lead specializing in distributed systems, payment infrastructure, and healthcare interoperability (FHIR/DHIS2). Led engineering teams at Geneline-X, Oltra-Pay, and Lifeblood." />
 </svelte:head>
 
-<div class="container max-w-4xl mx-auto px-4 py-8 font-mono">
+<div class="container max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 font-mono">
 	<!-- Terminal Header -->
-	<pre class="text-[#39d353] mb-8">
+	<pre class="text-[#39d353] mb-6 sm:mb-8 text-xs sm:text-sm overflow-x-auto">
 {`
 ███████╗███╗   ███╗███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗███████╗██╗     
 ██╔════╝████╗ ████║████╗ ████║██╔══██╗████╗  ██║██║   ██║██╔════╝██║     
@@ -203,9 +203,9 @@
 	</pre>
 	
 	<!-- Bio Section -->
-	<section class="border border-[#30363d] p-6 mb-8 bg-[#0d1117]">
-		<h1 class="text-2xl font-bold text-[#39d353] mb-4">$ whoami</h1>
-		<div class="space-y-3 text-[#8b949e]">
+	<section class="border border-[#30363d] p-4 sm:p-6 mb-6 sm:mb-8 bg-[#0d1117]">
+		<h1 class="text-xl sm:text-2xl font-bold text-[#39d353] mb-4">$ whoami</h1>
+		<div class="space-y-3 text-[#8b949e] text-sm sm:text-base">
 			<p class="flex items-center gap-2">
 				<span class="text-[#39d353]">►</span>
 				<span class="text-[#58a6ff]">Name:</span> Emmanuel Keifala
@@ -234,8 +234,8 @@
 			</p>
 		</div>
 		
-		<div class="mt-6 pt-6 border-t border-[#30363d]">
-			<p class="text-[#c9d1d9] leading-relaxed">
+		<div class="mt-4 sm:mt-6 pt-4 sm:pt-6 border-t border-[#30363d]">
+			<p class="text-[#c9d1d9] leading-relaxed text-sm sm:text-base">
 				Self-taught Full-Stack Engineer with 3+ years of professional experience architecting and delivering 
 				production-grade systems. Specializes in distributed system design, payment infrastructure, healthcare 
 				interoperability (FHIR/DHIS2), and high-concurrency applications. Proven track record leading technical 
@@ -246,12 +246,12 @@
 	</section>
 	
 	<!-- GitHub Stats -->
-	<section class="border border-[#30363d] p-6 mb-8 bg-[#0d1117]">
-		<h2 class="text-xl font-bold text-[#39d353] mb-4">$ github --stats</h2>
-		<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+	<section class="border border-[#30363d] p-4 sm:p-6 mb-6 sm:mb-8 bg-[#0d1117]">
+		<h2 class="text-lg sm:text-xl font-bold text-[#39d353] mb-4">$ github --stats</h2>
+		<div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
 			{#each stats as stat}
-				<div class="text-center p-4 border border-[#30363d] bg-[#161b22]">
-					<div class="text-3xl font-bold text-[#39d353] mb-2">
+				<div class="text-center p-3 sm:p-4 border border-[#30363d] bg-[#161b22]">
+					<div class="text-2xl sm:text-3xl font-bold text-[#39d353] mb-2">
 						{stat.value}
 					</div>
 					<div class="text-sm text-[#8b949e]">
@@ -263,13 +263,13 @@
 	</section>
 	
 	<!-- Education -->
-	<section class="border border-[#30363d] p-6 mb-8 bg-[#0d1117]">
-		<h2 class="text-xl font-bold text-[#39d353] mb-4">$ cat education.json</h2>
+	<section class="border border-[#30363d] p-4 sm:p-6 mb-6 sm:mb-8 bg-[#0d1117]">
+		<h2 class="text-lg sm:text-xl font-bold text-[#39d353] mb-4">$ cat education.json</h2>
 		<div class="space-y-3">
 			{#each education as edu}
-				<div class="border border-[#30363d] p-4 bg-[#161b22]">
-					<div class="flex items-center justify-between mb-1">
-						<h3 class="text-[#58a6ff] font-semibold">{edu.name}</h3>
+				<div class="border border-[#30363d] p-3 sm:p-4 bg-[#161b22]">
+					<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-1 gap-2">
+						<h3 class="text-[#58a6ff] font-semibold text-sm sm:text-base">{edu.name}</h3>
 						<span class="text-xs px-2 py-1 border border-[#39d353] text-[#39d353]">{edu.status}</span>
 					</div>
 					<p class="text-[#8b949e] text-sm">{edu.provider}</p>
@@ -279,24 +279,24 @@
 	</section>
 
 	<!-- Experience -->
-	<section class="border border-[#30363d] p-6 mb-8 bg-[#0d1117]">
-		<h2 class="text-xl font-bold text-[#39d353] mb-4">$ git log --experience</h2>
-		<div class="space-y-6">
+	<section class="border border-[#30363d] p-4 sm:p-6 mb-6 sm:mb-8 bg-[#0d1117]">
+		<h2 class="text-lg sm:text-xl font-bold text-[#39d353] mb-4">$ git log --experience</h2>
+		<div class="space-y-4 sm:space-y-6">
 			{#each experience as exp}
-				<div class="border-l-2 border-[#39d353] pl-4">
-					<div class="flex items-start justify-between mb-2">
+				<div class="border-l-2 border-[#39d353] pl-3 sm:pl-4">
+					<div class="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-2 gap-1 sm:gap-2">
 						<div>
-							<h3 class="text-lg font-semibold text-[#58a6ff]">{exp.role}</h3>
-							<p class="text-[#c9d1d9]">
+							<h3 class="text-base sm:text-lg font-semibold text-[#58a6ff]">{exp.role}</h3>
+							<p class="text-[#c9d1d9] text-sm sm:text-base">
 								{exp.company}
 								{#if exp.type}
 									<span class="text-[#8b949e] text-sm">({exp.type})</span>
 								{/if}
 							</p>
 						</div>
-						<span class="text-sm text-[#8b949e] whitespace-nowrap">{exp.period}</span>
+						<span class="text-xs sm:text-sm text-[#8b949e] whitespace-nowrap">{exp.period}</span>
 					</div>
-					<ul class="space-y-2 mt-3">
+					<ul class="space-y-2 mt-2 sm:mt-3">
 						{#each exp.responsibilities as responsibility}
 							<li class="text-[#8b949e] text-sm flex gap-2">
 								<span class="text-[#39d353]">-</span>
@@ -310,12 +310,12 @@
 	</section>
 
 	<!-- Skills -->
-	<section class="border border-[#30363d] p-6 mb-8 bg-[#0d1117]">
-		<h2 class="text-xl font-bold text-[#39d353] mb-4">$ cat skills.json</h2>
-		<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+	<section class="border border-[#30363d] p-4 sm:p-6 mb-6 sm:mb-8 bg-[#0d1117]">
+		<h2 class="text-lg sm:text-xl font-bold text-[#39d353] mb-4">$ cat skills.json</h2>
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
 			{#each skillCategories as category}
-				<div class="border border-[#30363d] p-4 bg-[#161b22]">
-					<h3 class="text-[#58a6ff] font-semibold mb-3">{category.category}</h3>
+				<div class="border border-[#30363d] p-3 sm:p-4 bg-[#161b22]">
+					<h3 class="text-[#58a6ff] font-semibold mb-2 sm:mb-3 text-sm sm:text-base">{category.category}</h3>
 					<div class="space-y-2">
 						{#each category.items as skill}
 							<div class="flex items-center gap-2 text-[#c9d1d9] text-sm">
@@ -330,17 +330,17 @@
 	</section>
 	
 	<!-- Professional Projects -->
-	<section class="border border-[#30363d] p-6 mb-8 bg-[#0d1117]">
-		<h2 class="text-xl font-bold text-[#39d353] mb-4">$ ls ~/professional-projects</h2>
-		<div class="space-y-4">
+	<section class="border border-[#30363d] p-4 sm:p-6 mb-6 sm:mb-8 bg-[#0d1117]">
+		<h2 class="text-lg sm:text-xl font-bold text-[#39d353] mb-4">$ ls ~/professional-projects</h2>
+		<div class="space-y-3 sm:space-y-4">
 			{#each professionalProjects as project}
-				<div class="block border border-[#30363d] p-4 bg-[#161b22]">
-					<div class="flex items-start justify-between mb-2">
-						<div class="flex-1">
-							<h3 class="text-lg font-semibold text-[#58a6ff]">
+				<div class="block border border-[#30363d] p-3 sm:p-4 bg-[#161b22]">
+					<div class="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-2 gap-2">
+						<div class="flex-1 w-full">
+							<h3 class="text-base sm:text-lg font-semibold text-[#58a6ff]">
 								{project.name}
 							</h3>
-							<div class="flex gap-2 mt-2">
+							<div class="flex flex-wrap gap-1.5 sm:gap-2 mt-2">
 								{#each project.tags as tag}
 									<span class="text-xs px-2 py-1 border border-[#30363d] text-[#8b949e]">
 										{tag}
@@ -361,29 +361,29 @@
 	</section>
 
 	<!-- Personal Projects -->
-	<section class="border border-[#30363d] p-6 mb-8 bg-[#0d1117]">
-		<h2 class="text-xl font-bold text-[#39d353] mb-4">$ ls ~/personal-projects</h2>
-		<div class="space-y-4">
+	<section class="border border-[#30363d] p-4 sm:p-6 mb-6 sm:mb-8 bg-[#0d1117]">
+		<h2 class="text-lg sm:text-xl font-bold text-[#39d353] mb-4">$ ls ~/personal-projects</h2>
+		<div class="space-y-3 sm:space-y-4">
 			{#each personalProjects as project}
 				<a 
 					href={project.url}
 					target="_blank"
-					class="block border border-[#30363d] p-4 bg-[#161b22] hover:bg-[#1c2128] transition-colors group"
+					class="block border border-[#30363d] p-3 sm:p-4 bg-[#161b22] hover:bg-[#1c2128] transition-colors group touch-manipulation"
 					class:pointer-events-none={project.url === '#'}
 				>
-					<div class="flex items-start justify-between mb-2">
-						<div class="flex-1">
-							<div class="flex items-center gap-2">
-								<h3 class="text-lg font-semibold text-[#58a6ff] group-hover:underline">
+					<div class="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-2 gap-2">
+						<div class="flex-1 w-full">
+							<div class="flex flex-wrap items-center gap-2">
+								<h3 class="text-base sm:text-lg font-semibold text-[#58a6ff] group-hover:underline">
 									{project.name}
 								</h3>
 								{#if project.status}
-									<span class="text-xs px-2 py-1 bg-[#39d353] text-[#0d1117] font-semibold">
+									<span class="text-xs px-2 py-1 bg-[#39d353] text-[#0d1117] font-semibold whitespace-nowrap">
 										{project.status}
 									</span>
 								{/if}
 							</div>
-							<div class="flex gap-2 mt-2">
+							<div class="flex flex-wrap gap-1.5 sm:gap-2 mt-2">
 								{#each project.tags as tag}
 									<span class="text-xs px-2 py-1 border border-[#30363d] text-[#8b949e]">
 										{tag}
@@ -414,12 +414,12 @@
 	</section>
 	
 	<!-- Contact -->
-	<section class="border border-[#30363d] p-6 bg-[#0d1117]">
-		<h2 class="text-xl font-bold text-[#39d353] mb-4">$ contact --methods</h2>
-		<div class="space-y-4">
+	<section class="border border-[#30363d] p-4 sm:p-6 bg-[#0d1117]">
+		<h2 class="text-lg sm:text-xl font-bold text-[#39d353] mb-4">$ contact --methods</h2>
+		<div class="space-y-3 sm:space-y-4">
 			<a 
 				href="mailto:emmanuelkeifala@gmail.com"
-				class="block p-4 border border-[#30363d] hover:bg-[#161b22] transition-colors"
+				class="block p-3 sm:p-4 border border-[#30363d] hover:bg-[#161b22] transition-colors touch-manipulation"
 			>
 				<div class="flex items-center gap-3">
 					<Mail class="w-5 h-5 text-[#58a6ff]" />
@@ -432,7 +432,7 @@
 			<a 
 				href="https://github.com/EmmanuelKeifala"
 				target="_blank"
-				class="block p-4 border border-[#30363d] hover:bg-[#161b22] transition-colors"
+				class="block p-3 sm:p-4 border border-[#30363d] hover:bg-[#161b22] transition-colors touch-manipulation"
 			>
 				<div class="flex items-center gap-3">
 					<Github class="w-5 h-5 text-[#58a6ff]" />

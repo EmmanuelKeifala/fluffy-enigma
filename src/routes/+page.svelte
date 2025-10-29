@@ -616,7 +616,7 @@ Examples:
 	<meta name="description" content="Full-Stack Engineer specializing in distributed systems, payment infrastructure, and healthcare interoperability. Technical Lead with 3+ years building production systems. View projects, articles, and technical insights." />
 </svelte:head>
 
-<div class="container max-w-4xl mx-auto px-4 py-8 font-mono">
+<div class="container max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 font-mono">
 	<!-- Interactive Terminal Section -->
 	<section class="mb-12">
 		<div class="rounded-lg overflow-hidden shadow-lg border border-githubBorder bg-githubCard">
@@ -664,44 +664,44 @@ Examples:
 	</section>
 
 	<!-- Featured Projects Section -->
-	<section class="mb-12">
-		<div class="flex items-center justify-between mb-6">
-			<h2 class="text-2xl font-bold text-githubGreen">Featured Projects</h2>
+	<section class="mb-8 sm:mb-12">
+		<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 sm:mb-6 gap-2">
+			<h2 class="text-xl sm:text-2xl font-bold text-githubGreen">Featured Projects</h2>
 			<a href="/about" class="text-githubBlue hover:underline text-sm">View all projects</a>
 		</div>
-		<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
 			{#each featuredProjects as project}
 				<a 
 					href={project.url}
 					target="_blank"
-					class="block border border-githubBorder bg-githubCard p-5 hover:bg-[#1c2128] transition-colors group"
+					class="block border border-githubBorder bg-githubCard p-4 sm:p-5 hover:bg-[#1c2128] transition-colors group touch-manipulation"
 					class:pointer-events-none={project.url === '#'}
 					class:opacity-75={project.url === '#'}
 				>
-					<div class="flex items-start justify-between mb-3">
+					<div class="flex flex-col gap-3 mb-3">
 						<div class="flex-1">
-							<div class="flex items-center gap-2 mb-2">
-								<h3 class="text-lg font-semibold text-githubBlue group-hover:underline">{project.name}</h3>
+							<div class="flex flex-wrap items-center gap-2 mb-2">
+								<h3 class="text-base sm:text-lg font-semibold text-githubBlue group-hover:underline">{project.name}</h3>
 								{#if project.status}
-									<span class="text-xs px-2 py-0.5 bg-githubGreen text-githubBg font-semibold">
+									<span class="text-xs px-2 py-0.5 bg-githubGreen text-githubBg font-semibold whitespace-nowrap">
 										{project.status}
 									</span>
 								{/if}
 							</div>
-							<p class="text-githubMuted text-sm leading-relaxed">
+							<p class="text-githubMuted text-xs sm:text-sm leading-relaxed">
 								{project.description}
 							</p>
 						</div>
 					</div>
-					<div class="flex items-center justify-between">
-						<div class="flex gap-2">
+					<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+						<div class="flex flex-wrap gap-1.5 sm:gap-2">
 							{#each project.tags as tag}
-								<span class="text-xs px-2 py-1 border border-githubBorder text-githubMuted">
+								<span class="text-xs px-2 py-1 border border-githubBorder text-githubMuted whitespace-nowrap">
 									{tag}
 								</span>
 							{/each}
 						</div>
-						<span class="text-xs text-githubGreen font-mono">{project.language}</span>
+						<span class="text-xs text-githubGreen font-mono whitespace-nowrap">{project.language}</span>
 					</div>
 				</a>
 			{/each}
@@ -710,20 +710,20 @@ Examples:
 
 	<!-- Blog Posts Section -->
 	<section>
-		<h2 class="text-2xl font-bold text-githubGreen mb-6">Recent Posts</h2>
-		<div class="space-y-6">
+		<h2 class="text-xl sm:text-2xl font-bold text-githubGreen mb-4 sm:mb-6">Recent Posts</h2>
+		<div class="space-y-4 sm:space-y-6">
 			{#each blogPosts as post}
-				<a href="/blog/{post.id}" class="block border border-githubBorder bg-githubCard p-6 hover:bg-[#1c2128] transition-colors group">
-					<div class="mb-2">
-						<span class="text-githubGreen">[{post.publishedAt}]</span>
-						<span class="ml-2 text-githubMuted">INFO:</span>
-						<span class="ml-2 text-githubBlue group-hover:underline text-lg font-semibold">{post.title}</span>
-						<span class="ml-2 text-githubMuted">({post.readTime})</span>
+				<a href="/blog/{post.id}" class="block border border-githubBorder bg-githubCard p-4 sm:p-6 hover:bg-[#1c2128] transition-colors group touch-manipulation">
+					<div class="mb-2 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1 sm:gap-0">
+						<span class="text-githubGreen text-xs sm:text-sm">[{post.publishedAt}]</span>
+						<span class="hidden sm:inline ml-2 text-githubMuted text-xs sm:text-sm">INFO:</span>
+						<span class="text-githubBlue group-hover:underline text-base sm:text-lg font-semibold sm:ml-2">{post.title}</span>
+						<span class="text-githubMuted text-xs sm:text-sm sm:ml-2">({post.readTime})</span>
 					</div>
-					<div class="text-githubText mb-3 text-sm pl-2 leading-relaxed">
+					<div class="text-githubText mb-3 text-xs sm:text-sm sm:pl-2 leading-relaxed">
 						{post.excerpt}
 					</div>
-					<div class="flex flex-wrap gap-2 pl-2">
+					<div class="flex flex-wrap gap-1.5 sm:gap-2 sm:pl-2">
 						{#each post.tags as tag}
 							<span class="px-2 py-1 border border-githubBorder text-xs text-githubGreen bg-transparent font-mono transition-colors duration-200 group-hover:border-githubGreen">
 								{tag}
