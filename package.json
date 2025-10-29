@@ -10,7 +10,10 @@
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-		"db:seed": "tsx prisma/seed.ts"
+		"db:push": "prisma db push",
+		"db:seed": "tsx prisma/seed.ts",
+		"db:studio": "prisma studio",
+		"db:generate": "prisma generate"
 	},
 	"prisma": {
 		"seed": "tsx prisma/seed.ts"
@@ -33,6 +36,8 @@
 		"vite": "^7.1.7"
 	},
 	"dependencies": {
+		"@libsql/client": "^0.15.15",
+		"@prisma/adapter-libsql": "^6.18.0",
 		"lucide-svelte": "^0.545.0"
 	}
 }

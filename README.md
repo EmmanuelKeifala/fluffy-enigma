@@ -16,7 +16,9 @@ A retro terminal-themed developer blog inspired by [devlogs.xyz](https://devlogs
 ## Tech Stack
 
 - **Framework**: SvelteKit
-- **Language**: TypeScript  
+- **Language**: TypeScript
+- **Database**: Turso (Cloud SQLite on libSQL)
+- **ORM**: Prisma
 - **Styling**: Custom CSS utilities (Terminal theme)
 - **Icons**: Lucide Svelte
 - **Build Tool**: Vite
@@ -35,6 +37,27 @@ A retro terminal-themed developer blog inspired by [devlogs.xyz](https://devlogs
 
 ```bash
 npm install
+```
+
+### Database Setup
+
+This project uses Turso for cloud SQLite. See [TURSO_SETUP.md](./TURSO_SETUP.md) for detailed setup instructions.
+
+Quick setup:
+
+```bash
+# Install Turso CLI and setup database
+curl -sSfL https://get.tur.so/install.sh | bash
+turso auth login
+turso db create my-site-db
+
+# Get credentials and add to .env
+turso db show my-site-db --url
+turso db tokens create my-site-db
+
+# Push schema to database
+npx prisma db push
+npm run db:seed
 ```
 
 ### Development
@@ -101,10 +124,33 @@ Edit the CSS variables in `src/app.css`:
 
 ### Add Blog Posts
 
-Blog posts are currently hardcoded in the components. To add a CMS:
-1. Install a headless CMS (Sanity, Contentful, etc.)
-2. Update `+page.ts` files to fetch data
-3. Replace hardcoded content with CMS data
+Blog posts are stored in Turso database. Use the Prisma client to manage posts:
+
+```typescript
+import { PrismaClient } from '@prisma/client';
+const prisma = new PrismaClient();
+
+// Create a post
+await prisma.blogPost.create({
+  data: {
+    title: 'Your Post Title',
+    content: 'Post content...',
+    // ... other fields
+  }
+});
+```
+
+### Database Management
+
+View your database:
+```bash
+turso db shell my-site-db
+```
+
+Update schema:
+```bash
+npx prisma db push
+```
 
 ## License
 
