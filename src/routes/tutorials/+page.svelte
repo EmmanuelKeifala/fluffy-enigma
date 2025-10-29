@@ -1,83 +1,41 @@
 <script lang="ts">
-	import { BookOpen, Clock, Users, Star } from 'lucide-svelte';
+	import { Search, Filter, BookOpen, Clock, Users, Star, Github, ExternalLink } from 'lucide-svelte';
+	import TutorialCard from '$lib/components/TutorialCard.svelte';
+	import type { PageData } from './$types';
 	
-	const tutorials = [
-		{
-			id: 1,
-			title: "Complete Svelte Tutorial Series",
-			description: "Learn Svelte from basics to advanced concepts with hands-on projects",
-			duration: "6 hours",
-			level: "Beginner to Advanced",
-			students: 1250,
-			rating: 4.8,
-			image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&h=250&fit=crop",
-			tags: ["Svelte", "JavaScript", "Frontend"]
-		},
-		{
-			id: 2,
-			title: "TypeScript Mastery Course",
-			description: "Master TypeScript for building scalable applications",
-			duration: "8 hours",
-			level: "Intermediate",
-			students: 890,
-			rating: 4.9,
-			image: "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=400&h=250&fit=crop",
-			tags: ["TypeScript", "JavaScript", "Programming"]
-		},
-		{
-			id: 3,
-			title: "Modern CSS Layouts",
-			description: "CSS Grid, Flexbox, and modern layout techniques",
-			duration: "4 hours",
-			level: "Beginner",
-			students: 2100,
-			rating: 4.7,
-			image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=250&fit=crop",
-			tags: ["CSS", "Layout", "Design"]
-		},
-		{
-			id: 4,
-			title: "API Development with Node.js",
-			description: "Build robust REST APIs with Node.js and Express",
-			duration: "10 hours",
-			level: "Intermediate",
-			students: 750,
-			rating: 4.6,
-			image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=250&fit=crop",
-			tags: ["Node.js", "API", "Backend"]
-		},
-		{
-			id: 5,
-			title: "React Fundamentals",
-			description: "Learn React from scratch with practical examples",
-			duration: "7 hours",
-			level: "Beginner",
-			students: 1800,
-			rating: 4.8,
-			image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&h=250&fit=crop",
-			tags: ["React", "JavaScript", "Frontend"]
-		},
-		{
-			id: 6,
-			title: "Database Design & Optimization",
-			description: "Design efficient databases and optimize performance",
-			duration: "5 hours",
-			level: "Advanced",
-			students: 420,
-			rating: 4.9,
-			image: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=400&h=250&fit=crop",
-			tags: ["Database", "SQL", "Performance"]
-		}
-	];
+	export let data: PageData;
 	
-	function getLevelColor(level: string): string {
-		switch (level) {
-			case 'Beginner': return 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300';
-			case 'Intermediate': return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300';
-			case 'Advanced': return 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300';
-			default: return 'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-300';
-		}
-	}
+	$: allTutorials = data.tutorials || [];
+	
+	let searchQuery = '';
+	let selectedDifficulty = '';
+	let selectedTag = '';
+	let sortBy = 'newest';
+	
+	$: allTags = [...new Set(allTutorials.flatMap(t => t.tags))].sort();
+	
+	$: filteredTutorials = allTutorials
+		.filter(tutorial => {
+			const matchesSearch = searchQuery === '' || 
+				tutorial.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+				tutorial.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
+				tutorial.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+			
+			const matchesDifficulty = selectedDifficulty === '' || tutorial.difficulty === selectedDifficulty;
+			const matchesTag = selectedTag === '' || tutorial.tags.includes(selectedTag);
+			
+			return matchesSearch && matchesDifficulty && matchesTag;
+		})
+		.sort((a, b) => {
+			if (sortBy === 'newest') {
+				return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
+			} else if (sortBy === 'oldest') {
+				return new Date(a.publishedAt).getTime() - new Date(b.publishedAt).getTime();
+			} else if (sortBy === 'title') {
+				return a.title.localeCompare(b.title);
+			}
+			return 0;
+		});
 </script>
 
 <svelte:head>
@@ -87,99 +45,108 @@
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 	<!-- Header -->
-	<div class="text-center mb-16">
+	<div class="text-center mb-12">
 		<h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-			Tutorials & Courses
+			Tutorials
 		</h1>
-		<p class="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-			Comprehensive step-by-step tutorials to help you master modern web development technologies and best practices.
+		<p class="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+			Comprehensive step-by-step tutorials with code examples and hands-on projects
 		</p>
 	</div>
 	
-	<!-- Stats -->
-	<div class="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
-		<div class="text-center">
-			<div class="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-2">25+</div>
-			<div class="text-gray-600 dark:text-gray-400">Tutorials</div>
-		</div>
-		<div class="text-center">
-			<div class="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-2">50+</div>
-			<div class="text-gray-600 dark:text-gray-400">Hours Content</div>
-		</div>
-		<div class="text-center">
-			<div class="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-2">8k+</div>
-			<div class="text-gray-600 dark:text-gray-400">Students</div>
-		</div>
-		<div class="text-center">
-			<div class="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-2">4.8</div>
-			<div class="text-gray-600 dark:text-gray-400">Avg Rating</div>
+	<!-- Filters -->
+	<div class="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6 mb-8">
+		<div class="flex flex-col lg:flex-row gap-4">
+			<!-- Search -->
+			<div class="flex-1">
+				<div class="relative">
+					<Search class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+					<input
+						type="text"
+						bind:value={searchQuery}
+						placeholder="Search tutorials..."
+						class="pl-10 pr-4 py-3 w-full text-sm bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
+					/>
+				</div>
+			</div>
+			
+			<!-- Difficulty Filter -->
+			<div class="lg:w-48">
+				<select
+					bind:value={selectedDifficulty}
+					class="w-full px-4 py-3 text-sm bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:text-white"
+				>
+					<option value="">All Levels</option>
+					<option value="beginner">Beginner</option>
+					<option value="intermediate">Intermediate</option>
+					<option value="advanced">Advanced</option>
+				</select>
+			</div>
+			
+			<!-- Tag Filter -->
+			<div class="lg:w-48">
+				<select
+					bind:value={selectedTag}
+					class="w-full px-4 py-3 text-sm bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:text-white"
+				>
+					<option value="">All Tags</option>
+					{#each allTags as tag}
+						<option value={tag}>{tag}</option>
+					{/each}
+				</select>
+			</div>
+			
+			<!-- Sort -->
+			<div class="lg:w-48">
+				<select
+					bind:value={sortBy}
+					class="w-full px-4 py-3 text-sm bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:text-white"
+				>
+					<option value="newest">Newest First</option>
+					<option value="oldest">Oldest First</option>
+					<option value="title">By Title</option>
+				</select>
+			</div>
 		</div>
 	</div>
 	
-	<!-- Tutorials Grid -->
-	<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-		{#each tutorials as tutorial}
-			<div class="card group cursor-pointer">
-				<a href="/tutorials/{tutorial.id}" class="block">
-					<!-- Image -->
-					<div class="relative overflow-hidden rounded-lg mb-6">
-						<img
-							src={tutorial.image}
-							alt={tutorial.title}
-							class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
-							loading="lazy"
-						/>
-						<div class="absolute top-4 left-4">
-							<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {getLevelColor(tutorial.level)}">
-								{tutorial.level}
-							</span>
-						</div>
-					</div>
-					
-					<!-- Content -->
-					<div class="space-y-4">
-						<!-- Tags -->
-						<div class="flex flex-wrap gap-2">
-							{#each tutorial.tags.slice(0, 3) as tag}
-								<span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">
-									{tag}
-								</span>
-							{/each}
-						</div>
-						
-						<!-- Title -->
-						<h3 class="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2">
-							{tutorial.title}
-						</h3>
-						
-						<!-- Description -->
-						<p class="text-gray-600 dark:text-gray-400 line-clamp-2">
-							{tutorial.description}
-						</p>
-						
-						<!-- Meta Info -->
-						<div class="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400">
-							<div class="flex items-center space-x-4">
-								<div class="flex items-center space-x-1">
-									<Clock class="w-4 h-4" />
-									<span>{tutorial.duration}</span>
-								</div>
-								<div class="flex items-center space-x-1">
-									<Users class="w-4 h-4" />
-									<span>{tutorial.students.toLocaleString()}</span>
-								</div>
-							</div>
-							
-							<div class="flex items-center space-x-1">
-								<Star class="w-4 h-4 text-yellow-400 fill-current" />
-								<span class="font-medium">{tutorial.rating}</span>
-							</div>
-						</div>
-					</div>
-				</a>
-			</div>
-		{/each}
+	<!-- Results Count -->
+	<div class="mb-8">
+		<p class="text-gray-600 dark:text-gray-400">
+			Showing {filteredTutorials.length} of {allTutorials.length} tutorials
+		</p>
 	</div>
+	
+	<!-- Tutorials Grid -->
+	{#if filteredTutorials.length > 0}
+		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+			{#each filteredTutorials as tutorial}
+				<TutorialCard {tutorial} />
+			{/each}
+		</div>
+	{:else}
+		<div class="text-center py-12">
+			<div class="text-gray-400 dark:text-gray-500 mb-4">
+				<Search class="w-16 h-16 mx-auto mb-4" />
+			</div>
+			<h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+				No tutorials found
+			</h3>
+			<p class="text-gray-600 dark:text-gray-400 mb-6">
+				Try adjusting your search criteria or browse all tutorials.
+			</p>
+			<button
+				on:click={() => {
+					searchQuery = '';
+					selectedDifficulty = '';
+					selectedTag = '';
+				}}
+				class="btn btn-primary"
+			>
+				Clear Filters
+			</button>
+		</div>
+	{/if}
 	
 	<!-- CTA Section -->
 	<div class="mt-20 text-center bg-gradient-to-r from-blue-50 to-purple-50 dark:from-gray-800 dark:to-gray-700 rounded-2xl p-12">
@@ -206,12 +173,3 @@
 		</form>
 	</div>
 </div>
-
-<style>
-	.line-clamp-2 {
-		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		-webkit-box-orient: vertical;
-		overflow: hidden;
-	}
-</style>

@@ -6,4 +6,5 @@ const adapter = new PrismaLibSQL({
   authToken: `${process.env.TURSO_AUTH_TOKEN}`,
 })
 const prisma = new PrismaClient({ adapter })
+
 export default prisma;

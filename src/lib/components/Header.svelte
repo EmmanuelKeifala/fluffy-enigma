@@ -11,6 +11,7 @@
 	const navigation = [
 		{ name: 'Home', href: '/' },
 		{ name: 'Blog', href: '/blog' },
+		{ name: 'Tutorials', href: '/tutorials' },
 		{ name: 'Bookmarks', href: '/bookmarks' },
 		{ name: 'About', href: '/about' }
 	];
