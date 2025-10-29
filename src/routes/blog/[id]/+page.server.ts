@@ -1,6 +1,7 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import prisma from '$lib/server/database';
+import { markdownToHtml } from '$lib/markdown';
 
 export const load: PageServerLoad = async ({ params }) => {
 	// Try to parse as number first (slug), otherwise use as UUID
@@ -29,7 +30,7 @@ export const load: PageServerLoad = async ({ params }) => {
 			slug: post.slug,
 			title: post.title,
 			excerpt: post.excerpt,
-			content: post.content,
+			content: markdownToHtml(post.content),
 			author: post.author,
 			publishedAt: post.publishedAt,
 			readTime: post.readTime,
