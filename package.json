@@ -21,8 +21,8 @@
 	"devDependencies": {
 		"@prisma/client": "^6.17.1",
 		"@sveltejs/adapter-auto": "^6.1.0",
-		"@sveltejs/kit": "^2.43.2",
-		"@sveltejs/vite-plugin-svelte": "^6.2.0",
+		"@sveltejs/kit": "^2.65.2",
+		"@sveltejs/vite-plugin-svelte": "^7.1.2",
 		"@types/node": "^24.7.2",
 		"autoprefixer": "^10.4.21",
 		"bcryptjs": "^3.0.2",
@@ -33,7 +33,7 @@
 		"tailwindcss": "^3.4.18",
 		"tsx": "^4.20.6",
 		"typescript": "^5.9.2",
-		"vite": "^7.1.7"
+		"vite": "^8.0.16"
 	},
 	"dependencies": {
 		"@libsql/client": "^0.15.15",
